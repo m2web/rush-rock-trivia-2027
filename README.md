@@ -12,45 +12,28 @@ Visit the live site: [rush2027.fyi](https://rush2027.fyi)
 
 ## Tech Stack
 
-- **HTML5** -- Static single-page site
-- **CSS3** -- Custom animations, responsive layout, Google Fonts (Cinzel, Outfit)
-- **Hosting** -- Cloudflare Workers (static assets)
-- **Domain** -- Cloudflare DNS
-
-## Project Structure
-
-```text
-rush-rock-trivia-2027/
-  index.html        # Main landing page
-  rush-2027.jpg     # Hero image (Rush 2027 Starman graphic)
-  og-image.jpg      # 1200x630 social share preview (Facebook, X, etc.)
-  images/
-    Rush2027RedStar.png # Rush 2027 logo (for the app and share preview)
-  README.md         # This file
-  LICENSE           # MIT License
-  .gitignore        # Git ignore rules
-  .markdownlint.json # Markdown linting configuration
-  .editorconfig     # Editor configuration for consistent formatting
-```
+- **Frontend** -- React 19, TypeScript, Vite, Tailwind CSS v4
+- **Backend / API** -- Cloudflare Pages Functions (`/functions/api/*`) + Cloudflare D1 (`rush_fan_parties`)
+- **Hosting** -- Cloudflare Pages / Worker (`rush-rock-trivia` via `wrangler.toml`)
+- **Domain** -- [rush2027.fyi](https://rush2027.fyi) (Cloudflare DNS)
 
 ## Deployment
 
-This project is deployed as a static asset Worker on Cloudflare:
+This project keeps the existing **`rush-rock-trivia`** Cloudflare Worker/Pages setup (`wrangler.toml`):
 
-1. Log in to the [Cloudflare Dashboard](https://dash.cloudflare.com/).
-2. Navigate to **Workers & Pages** > **rush-2027**.
-3. Click **New deployment**.
-4. Upload the project folder.
-5. Click **Deploy**.
+```bash
+npm install
+npm run build
+npm run pages:deploy
+```
 
-The site is served at [rush2027.fyi](https://rush2027.fyi) via a custom domain linked to the Worker.
+The site is served at [rush2027.fyi](https://rush2027.fyi) via the custom domain linked to the `rush-rock-trivia` Cloudflare project.
 
 ## Development
 
-This is a static HTML project for now -- no build step required. To preview locally, open `index.html` in any browser or use a local server:
-
 ```bash
-npx serve .
+npm install
+npm run dev
 ```
 
 ## Related Projects

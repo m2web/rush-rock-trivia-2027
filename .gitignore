@@ -7,21 +7,15 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Dependencies
 node_modules
-
-# Build output
 dist
 dist-ssr
-
-# Cloudflare
 .wrangler
 *.local
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
-!.vscode/settings.json
 .idea
 .DS_Store
 *.suo
@@ -35,10 +29,15 @@ dist-ssr
 .env.local
 .dev.vars
 
-# OS files
-Thumbs.db
-Desktop.ini
-.DS_Store
+# Security audit notes (local only)
+API_KEY_EXPOSURE_COMPARISON.md
 
-# Agent / AI tool files
-.agent/
+# Admin guide (local only)
+ADMIN_GUIDE.md
+
+# Admin helper scripts (local only)
+scripts/
+
+# Marketing copy (local only)
+facebook_marketing_posts.md
+rush2026-promo-kit.md

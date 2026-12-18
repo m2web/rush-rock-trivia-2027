@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rush 2027 Tour Cities, Meetups & The Digital Man | Rush Rock Trivia</title>
+  <link rel="canonical" href="https://rush2027.fyi/cities.html" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --card-bg: rgba(24, 24, 27, 0.95);
+      --border: #27272a;
+      --accent-red: #dc2626;
+      --accent-amber: #d97706;
+      --accent-purple: #9333ea;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 800px;
+      width: 100%;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .logo-wrapper {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+    .logo-wrapper img {
+      max-width: 320px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+      mask-image: radial-gradient(ellipse at center, black 25%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.15) 70%, rgba(0,0,0,0.05) 85%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 25%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.15) 70%, rgba(0,0,0,0.05) 85%, transparent 100%);
+    }
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-red {
+      background-color: var(--accent-red);
+      color: white;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+    }
+    .btn-red:hover {
+      background-color: #b91c1c;
+      transform: translateY(-1px);
+    }
+    .btn-purple {
+      background-color: rgba(147, 51, 234, 0.25);
+      border-color: rgba(168, 85, 247, 0.5);
+      color: #d8b4fe;
+    }
+    .btn-purple:hover {
+      background-color: rgba(147, 51, 234, 0.45);
+      transform: translateY(-1px);
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    .guide-card {
+      border-color: rgba(217, 119, 6, 0.4);
+      background: rgba(18, 18, 20, 0.95);
+    }
+    .guide-card h2 {
+      color: #fbbf24;
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .step-box {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+    .step-box strong {
+      display: block;
+      color: #f4f4f5;
+      margin-bottom: 0.25rem;
+    }
+    .city-card {
+      border: 1px solid #27272a;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      background: rgba(9, 9, 11, 0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      scroll-margin-top: 2rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    .city-card:hover {
+      border-color: rgba(217, 119, 6, 0.5);
+    }
+    .city-card:target {
+      border-color: #f59e0b;
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.45);
+      transform: scale(1.01);
+    }
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.35rem;
+    }
+    .badge-city {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: rgba(220, 38, 38, 0.25);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .badge-cat {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #27272a;
+      color: #d4d4d8;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .badge-actual {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: rgba(22, 101, 52, 0.3);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #86efac;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .badge-example {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: rgba(217, 119, 6, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fde68a;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .card-datetime {
+      font-size: 0.8rem;
+      text-align: right;
+    }
+    .card-datetime .date {
+      color: #fbbf24;
+      font-weight: 700;
+    }
+    .card-datetime .time {
+      color: #a1a1aa;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .anchor-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.5rem;
+      background: rgba(39, 39, 42, 0.8);
+      border: 1px solid #3f3f46;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .anchor-link:hover {
+      color: #fbbf24;
+      border-color: #d97706;
+      background: rgba(217, 119, 6, 0.15);
+    }
+    .card-location {
+      font-size: 0.8rem;
+      color: #d4d4d8;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.35rem;
+    }
+    .card-location a {
+      color: #fbbf24;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+    .card-desc {
+      background: rgba(24, 24, 27, 0.6);
+      border: 1px solid #27272a;
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      font-size: 0.8rem;
+      color: #d4d4d8;
+      line-height: 1.5;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #27272a;
+      padding-top: 0.75rem;
+      margin-top: 0.25rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: #a1a1aa;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-digitalman {
+      background: rgba(88, 28, 135, 0.4);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      color: #d8b4fe;
+      padding: 0.4rem 0.8rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+    .btn-digitalman:hover {
+      background: rgba(88, 28, 135, 0.7);
+      color: #fff;
+    }
+    .btn-venue {
+      background: #d97706;
+      color: #000;
+      padding: 0.4rem 0.8rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: all 0.2s ease;
+    }
+    .btn-venue:hover {
+      background: #f59e0b;
+    }
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-wrapper">
+        <a href="/">
+          <img src="/images/Rush2027RedStar.png" alt="Rush 2027 Red Star Logo" />
+        </a>
+      </div>
+      <h1>2027 Tour Cities & Fan Gatherings</h1>
+      <p style="color: var(--text-muted); margin-top: 0.5rem;">The Fifty Something Tour • Tailgates, Meetups & The Digital Man</p>
+    </header>
+
+    <div class="nav-bar">
+      <a href="/digital-man" class="btn btn-purple">💬 Chat with The Digital Man</a>
+      <a href="/" class="btn btn-red">⚡ Begin Rock Trivia</a>
+    </div>
+
+    <!-- Fan Directions Card -->
+    <div class="card guide-card">
+      <h2>🧭 Directions: How Tour Meetups & The Digital Man Work</h2>
+      <p style="font-size: 0.9rem; color: #d4d4d8; line-height: 1.5;">
+        Welcome to the 2027 Fifty Something Tour fan portal! You do <strong>not</strong> need to create an account or sign in to browse tour stops, find tailgate parties, or chat with The Digital Man.
+      </p>
+      <div class="grid-3">
+        <div class="step-box">
+          <strong style="color: #fbbf24;">1. Explore Tour Stops</strong>
+          Check verified dates and fan meetup locations across North America below.
+        </div>
+        <div class="step-box">
+          <strong style="color: #c084fc;">2. Ask The Digital Man</strong>
+          Click <a href="/digital-man" style="color: #e9d5ff; font-weight: bold;">Chat with The Digital Man</a> anytime for instant answers on hotels, venues, parking, and Rush lore.
+        </div>
+        <div class="step-box">
+          <strong style="color: #4ade80;">3. Test Your Knowledge</strong>
+          Put your Rush album and tour knowledge to the test with our 5-question Rock Trivia test.
+        </div>
+      </div>
+    </div>
+
+    <!-- Sample / Test Data Notice Banner -->
+    <div class="card" style="border: 1px dashed #d97706; background: rgba(120, 53, 15, 0.25);">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <span style="font-size: 1.5rem;">🧪</span>
+        <div>
+          <strong style="color: #fbbf24; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Community Sample &amp; Test Demonstrations</strong>
+          <p style="color: #d4d4d8; font-size: 0.82rem; margin-top: 0.25rem; line-height: 1.4;">
+            Dates and gatherings below are <strong>community sample data</strong> while awaiting official tour announcements. Fans are welcome to create and post actual events in the app!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tour Cities & Meetups Overview -->
+    <div class="card">
+      <h2 style="font-size: 1.3rem; margin-bottom: 1rem;">📍 Confirmed Tour Cities & Fan Gatherings</h2>
+
+      <!-- Cincinnati 01 -->
+      <div class="city-card" id="cincinnati-01">
+        <div class="card-header-row">
+          <div>
+            <div class="badge-group">
+              <span class="badge-city">Cincinnati</span>
+              <span class="badge-cat">Pub Crawl</span>
+              <span class="badge-actual">⭐ Actual Event</span>
+            </div>
+            <div class="card-title-row">
+              <h3 class="card-title">Cincinnati Banks Pub Crawl</h3>
+              <button type="button" class="anchor-link" onclick="copyAnchor('cincinnati-01', this)" title="Copy direct link to event">
+                🔗 <span style="font-size: 10px;">#cincinnati-01</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-datetime">
+            <div class="date">📅 2026-10-23</div>
+            <div class="time">⏰ 16:30</div>
+          </div>
+        </div>
+        <div class="card-location">
+          <span>📍</span>
+          <span>
+            <a href="https://thebankscincy.com" target="_blank" rel="noopener noreferrer">The Banks Entertainment District ↗</a> — 100 Joe Nuxhall Way, Cincinnati, OH 45202
+          </span>
+        </div>
+        <div class="card-desc">
+          The pub crawl will take place at the Banks before AND after the 7:30 PM Rush Fifty Something tour show at Heritage Bank Center.
+        </div>
+        <div class="card-footer">
+          <div>Organized by: <strong style="color: #e4e4e7;">Mark McFadden</strong></div>
+          <div class="card-actions">
+            <a href="/digital-man" class="btn-digitalman">💬 Ask Digital Man</a>
+            <a href="https://thebankscincy.com/" target="_blank" rel="noopener noreferrer" class="btn-venue">Venue Info →</a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Cleveland East 4th Street -->
+      <div class="city-card" id="cleveland-01">
+        <div class="card-header-row">
+          <div>
+            <div class="badge-group">
+              <span class="badge-city">Cleveland</span>
+              <span class="badge-cat">Pub Crawl</span>
+              <span class="badge-actual">⭐ Actual Event</span>
+            </div>
+            <div class="card-title-row">
+              <h3 class="card-title">East 4th Street Pub Crawl</h3>
+              <button type="button" class="anchor-link" onclick="copyAnchor('cleveland-01', this)" title="Copy direct link to event">
+                🔗 <span style="font-size: 10px;">#cleveland-01</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-datetime">
+            <div class="date">📅 2026-09-17</div>
+            <div class="time">⏰ 16:00</div>
+          </div>
+        </div>
+        <div class="card-location">
+          <span>📍</span>
+          <span>
+            <a href="https://east4thstreet.com" target="_blank" rel="noopener noreferrer">East 4th Street Entertainment District ↗</a> — 2187 E 4th St, Cleveland, OH 44115
+          </span>
+        </div>
+        <div class="card-desc">
+          East 4th Street pub crawl before AND after the 7:30 PM Rush Fifty Something tour show at Rocket Arena!
+        </div>
+        <div class="card-footer">
+          <div>Organized by: <strong style="color: #e4e4e7;">Mark McFadden</strong></div>
+          <div class="card-actions">
+            <a href="/digital-man" class="btn-digitalman">💬 Ask Digital Man</a>
+            <a href="https://east4thstreet.com" target="_blank" rel="noopener noreferrer" class="btn-venue">Venue Info →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Houston -->
+      <div class="city-card" id="houston-01">
+        <div class="card-header-row">
+          <div>
+            <div class="badge-group">
+              <span class="badge-city">Houston</span>
+              <span class="badge-cat">Tailgate</span>
+              <span class="badge-example">🧪 Example Data</span>
+            </div>
+            <div class="card-title-row">
+              <h3 class="card-title">[Example] Space City Rush Tailgate (New Tour Date)</h3>
+              <button type="button" class="anchor-link" onclick="copyAnchor('houston-01', this)" title="Copy direct link to event">
+                🔗 <span style="font-size: 10px;">#houston-01</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-datetime">
+            <div class="date">📅 2026-10-01</div>
+            <div class="time">⏰ 16:30</div>
+          </div>
+        </div>
+        <div class="card-location">
+          <span>📍</span>
+          <span>
+            <strong>Toyota Center Plaza</strong> — 1510 Polk St, Houston, TX 77002
+          </span>
+        </div>
+        <div class="card-desc">
+          Newly added tour date celebration! Texas fans pre-show tailgate outside Toyota Center with Texas BBQ & Rush playlist.
+        </div>
+        <div class="card-footer">
+          <div>Organized by: <strong style="color: #e4e4e7;">Lone Star Rush Society</strong></div>
+          <div class="card-actions">
+            <a href="/digital-man" class="btn-digitalman">💬 Ask Digital Man</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- St. Louis -->
+      <div class="city-card" id="stlouis-01">
+        <div class="card-header-row">
+          <div>
+            <div class="badge-group">
+              <span class="badge-city">St. Louis</span>
+              <span class="badge-cat">Pub Crawl</span>
+              <span class="badge-example">🧪 Example Data</span>
+            </div>
+            <div class="card-title-row">
+              <h3 class="card-title">[Example] Gateway Arch Fan Gathering (New Tour Date)</h3>
+              <button type="button" class="anchor-link" onclick="copyAnchor('stlouis-01', this)" title="Copy direct link to event">
+                🔗 <span style="font-size: 10px;">#stlouis-01</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-datetime">
+            <div class="date">📅 2026-10-21</div>
+            <div class="time">⏰ 16:00</div>
+          </div>
+        </div>
+        <div class="card-location">
+          <span>📍</span>
+          <span>
+            <strong>Enterprise Center Atrium & Beer Garden</strong> — 1401 Clark Ave, St. Louis, MO 63103
+          </span>
+        </div>
+        <div class="card-desc">
+          Pre-concert drinks and tour merchandise swap across from Enterprise Center before the newly added St. Louis show.
+        </div>
+        <div class="card-footer">
+          <div>Organized by: <strong style="color: #e4e4e7;">Gateway Rush Legion</strong></div>
+          <div class="card-actions">
+            <a href="/digital-man" class="btn-digitalman">💬 Ask Digital Man</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pittsburgh -->
+      <div class="city-card" id="pittsburgh-01">
+        <div class="card-header-row">
+          <div>
+            <div class="badge-group">
+              <span class="badge-city">Pittsburgh</span>
+              <span class="badge-cat">Pub Crawl</span>
+              <span class="badge-example">🧪 Example Data</span>
+            </div>
+            <div class="card-title-row">
+              <h3 class="card-title">[Example] Steel City Working Men Meetup (New Tour Date)</h3>
+              <button type="button" class="anchor-link" onclick="copyAnchor('pittsburgh-01', this)" title="Copy direct link to event">
+                🔗 <span style="font-size: 10px;">#pittsburgh-01</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-datetime">
+            <div class="date">📅 2026-11-15</div>
+            <div class="time">⏰ 16:00</div>
+          </div>
+        </div>
+        <div class="card-location">
+          <span>📍</span>
+          <span>
+            <strong>Souper Bowl Bar & Grill (Across from PPG Paints Arena)</strong> — 910 5th Ave, Pittsburgh, PA 15219
+          </span>
+        </div>
+        <div class="card-desc">
+          Pre-show gathering for the newly announced November Pittsburgh date. Working Man specials and live Rush concert videos.
+        </div>
+        <div class="card-footer">
+          <div>Organized by: <strong style="color: #e4e4e7;">Pittsburgh Rush Coalition</strong></div>
+          <div class="card-actions">
+            <a href="/digital-man" class="btn-digitalman">💬 Ask Digital Man</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toronto -->
+      <div class="city-card" id="toronto-01">
+        <div class="card-header-row">
+          <div>
+            <div class="badge-group">
+              <span class="badge-city">Toronto</span>
+              <span class="badge-cat">Tailgate</span>
+              <span class="badge-example">🧪 Example Data</span>
+            </div>
+            <div class="card-title-row">
+              <h3 class="card-title">[Example] RushCon Toronto Pre-Show Gathering</h3>
+              <button type="button" class="anchor-link" onclick="copyAnchor('toronto-01', this)" title="Copy direct link to event">
+                🔗 <span style="font-size: 10px;">#toronto-01</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-datetime">
+            <div class="date">📅 2026-08-14</div>
+            <div class="time">⏰ 15:00</div>
+          </div>
+        </div>
+        <div class="card-location">
+          <span>📍</span>
+          <span>
+            <a href="https://theloosemoose.ca" target="_blank" rel="noopener noreferrer">The Loose Moose Tap & Grill ↗</a> — 146 Front St W, Toronto, ON M5J 1G2
+          </span>
+        </div>
+        <div class="card-desc">
+          Official pre-concert fan gathering 2 blocks from Scotiabank Arena. Rush trivia contest, craft beer, and Rush playlist all afternoon.
+        </div>
+        <div class="card-footer">
+          <div>Organized by: <strong style="color: #e4e4e7;">RushCon Fan Club</strong></div>
+          <div class="card-actions">
+            <a href="/digital-man" class="btn-digitalman">💬 Ask Digital Man</a>
+            <a href="https://rushcon.org/toronto2026" target="_blank" rel="noopener noreferrer" class="btn-venue">Venue Info →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chicago -->
+      <div class="city-card" id="chicago-01">
+        <div class="card-header-row">
+          <div>
+            <div class="badge-group">
+              <span class="badge-city">Chicago</span>
+              <span class="badge-cat">Tailgate</span>
+              <span class="badge-example">🧪 Example Data</span>
+            </div>
+            <div class="card-title-row">
+              <h3 class="card-title">[Example] Windy City Pre-Show Tailgate & BBQ</h3>
+              <button type="button" class="anchor-link" onclick="copyAnchor('chicago-01', this)" title="Copy direct link to event">
+                🔗 <span style="font-size: 10px;">#chicago-01</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-datetime">
+            <div class="date">📅 2026-08-22</div>
+            <div class="time">⏰ 14:00</div>
+          </div>
+        </div>
+        <div class="card-location">
+          <span>📍</span>
+          <span>
+            <a href="https://www.unitedcenter.com" target="_blank" rel="noopener noreferrer">United Center Lot C ↗</a> — 1901 W Madison St, Chicago, IL 60612
+          </span>
+        </div>
+        <div class="card-desc">
+          Big fan tailgate in Lot C with bratwurst, Rush flags, and boomboxes playing bootlegs. Look for the red Starman canopy.
+        </div>
+        <div class="card-footer">
+          <div>Organized by: <strong style="color: #e4e4e7;">Midwest Rush Mob</strong></div>
+          <div class="card-actions">
+            <a href="/digital-man" class="btn-digitalman">💬 Ask Digital Man</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- New York -->
+      <div class="city-card" id="nyc-01">
+        <div class="card-header-row">
+          <div>
+            <div class="badge-group">
+              <span class="badge-city">New York</span>
+              <span class="badge-cat">Pub Crawl</span>
+              <span class="badge-example">🧪 Example Data</span>
+            </div>
+            <div class="card-title-row">
+              <h3 class="card-title">[Example] Subdivisions Pub Crawl NYC</h3>
+              <button type="button" class="anchor-link" onclick="copyAnchor('nyc-01', this)" title="Copy direct link to event">
+                🔗 <span style="font-size: 10px;">#nyc-01</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-datetime">
+            <div class="date">📅 2026-09-05</div>
+            <div class="time">⏰ 16:00</div>
+          </div>
+        </div>
+        <div class="card-location">
+          <span>📍</span>
+          <span>
+            <a href="https://www.thepennsy.nyc" target="_blank" rel="noopener noreferrer">The Pennsy Food Hall & Bar ↗</a> — 2 Pennsylvania Plaza, New York, NY 10121
+          </span>
+        </div>
+        <div class="card-desc">
+          Gathering right above Penn Station / MSG before the show. Drink specials for fans wearing Rush tour shirts.
+        </div>
+        <div class="card-footer">
+          <div>Organized by: <strong style="color: #e4e4e7;">NYC Rush Meetup Group</strong></div>
+          <div class="card-actions">
+            <a href="/digital-man" class="btn-digitalman">💬 Ask Digital Man</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boston -->
+      <div class="city-card" id="boston-01">
+        <div class="card-header-row">
+          <div>
+            <div class="badge-group">
+              <span class="badge-city">Boston</span>
+              <span class="badge-cat">Pub Crawl</span>
+              <span class="badge-example">🧪 Example Data</span>
+            </div>
+            <div class="card-title-row">
+              <h3 class="card-title">[Example] Causeway Street Fan Crawl</h3>
+              <button type="button" class="anchor-link" onclick="copyAnchor('boston-01', this)" title="Copy direct link to event">
+                🔗 <span style="font-size: 10px;">#boston-01</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-datetime">
+            <div class="date">📅 2026-09-18</div>
+            <div class="time">⏰ 16:00</div>
+          </div>
+        </div>
+        <div class="card-location">
+          <span>📍</span>
+          <span>
+            <a href="https://thehuboncauseway.com" target="_blank" rel="noopener noreferrer">The Fours Bar & Hub on Causeway ↗</a> — 52 Causeway St, Boston, MA 02114
+          </span>
+        </div>
+        <div class="card-desc">
+          Pre-show gathering right next to TD Garden. Classic rock jukebox takeover and commemorative tour badges.
+        </div>
+        <div class="card-footer">
+          <div>Organized by: <strong style="color: #e4e4e7;">New England Rush Syndicate</strong></div>
+          <div class="card-actions">
+            <a href="/digital-man" class="btn-digitalman">💬 Ask Digital Man</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Los Angeles -->
+      <div class="city-card" id="la-01">
+        <div class="card-header-row">
+          <div>
+            <div class="badge-group">
+              <span class="badge-city">Los Angeles</span>
+              <span class="badge-cat">Tailgate</span>
+              <span class="badge-example">🧪 Example Data</span>
+            </div>
+            <div class="card-title-row">
+              <h3 class="card-title">[Example] Southern California Signals Tailgate</h3>
+              <button type="button" class="anchor-link" onclick="copyAnchor('la-01', this)" title="Copy direct link to event">
+                🔗 <span style="font-size: 10px;">#la-01</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-datetime">
+            <div class="date">📅 2026-06-07</div>
+            <div class="time">⏰ 14:00</div>
+          </div>
+        </div>
+        <div class="card-location">
+          <span>📍</span>
+          <span>
+            <a href="https://thekiaforum.com" target="_blank" rel="noopener noreferrer">Kia Forum Parking Lot E ↗</a> — 3900 W Manchester Blvd, Inglewood, CA 90305
+          </span>
+        </div>
+        <div class="card-desc">
+          Tour kickoff celebration outside the Forum. California sunshine, taco trucks, and hundreds of Rush fans.
+        </div>
+        <div class="card-footer">
+          <div>Organized by: <strong style="color: #e4e4e7;">SoCal Rush Family</strong></div>
+          <div class="card-actions">
+            <a href="/digital-man" class="btn-digitalman">💬 Ask Digital Man</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action Banner -->
+    <div class="card" style="text-align: center; border-color: rgba(147, 51, 234, 0.5);">
+      <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Have questions about show logistics or meeting other fans?</h3>
+      <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">
+        The Digital Man knows all about tour venues, setlists, and local spots.
+      </p>
+      <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/digital-man" class="btn btn-purple">💬 Open Fan Chat & Digital Man</a>
+        <a href="/" class="btn btn-red">⚡ Play Rock Trivia</a>
+      </div>
+    </div>
+
+    <footer>
+      <p>The Elder Race is touring in 2027! 😊🤘</p>
+    </footer>
+  </div>
+
+  <script>
+    function copyAnchor(id, btn) {
+      const url = new URL(window.location.href);
+      url.hash = id;
+      window.history.replaceState(null, '', url.toString());
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(url.toString()).catch(() => {});
+      }
+      const origText = btn.innerHTML;
+      btn.innerHTML = '✓ Copied!';
+      btn.style.color = '#4ade80';
+      setTimeout(() => {
+        btn.innerHTML = origText;
+        btn.style.color = '';
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
