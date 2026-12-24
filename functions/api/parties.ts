@@ -2,7 +2,7 @@
 // Backed by Cloudflare D1 with edge location awareness and AI moderation
 
 import { PagesFunction, Env } from '../types';
-import { GEMINI_MODEL } from '../constants';
+import { GEMINI_MODEL, GEMINI_THINKING_LEVEL } from '../constants';
 import { createIpRateLimiter, getClientIp, getCorsHeaders, readJsonBodyWithLimit } from '../utils/request';
 import { sendNewMeetupAlert } from '../meetupNotifier';
 
@@ -453,7 +453,13 @@ Respond with ONLY a JSON object: {"approved": true/false, "reason": "brief reaso
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: modSystemInstruction }] },
             contents: [{ role: 'user', parts: [{ text: modUserPayload }] }],
-            generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 150 },
+            generationConfig: {
+              responseMimeType: 'application/json',
+              maxOutputTokens: 400,
+              thinkingConfig: {
+                thinkingLevel: GEMINI_THINKING_LEVEL,
+              },
+            },
           }),
         });
 

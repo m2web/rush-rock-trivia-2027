@@ -1,5 +1,5 @@
 import { PagesFunction, Env } from '../types';
-import { GEMINI_LIGHT_MODEL, GEMINI_MODEL, OPENAI_MODEL } from '../constants';
+import { GEMINI_LIGHT_MODEL, GEMINI_MODEL, GEMINI_THINKING_LEVEL, OPENAI_MODEL } from '../constants';
 import { createIpRateLimiter, getClientIp, getCorsHeaders, readJsonBodyWithLimit } from '../utils/request';
 import { DEFAULT_MEETUPS } from '../../data/defaultMeetups';
 
@@ -156,11 +156,11 @@ const geminiChatRouterSchema = {
   properties: {
     escalateToProfessorModel: {
       type: "boolean",
-      description: "Set to true ONLY if the user's question requires deep 'Professor'-level music theory (complex odd meters/polyrhythms), studio mastering/engineering minutiae, or obscure vintage instrument wiring/gear specs that benefit from gemini-3.8-flash."
+      description: "Set to true ONLY if the user's question requires deep 'Professor'-level music theory (complex odd meters/polyrhythms), studio mastering/engineering minutiae, or obscure vintage instrument wiring/gear specs that benefit from gemini-helium."
     },
     escalationReason: {
       type: "string",
-      description: "Brief explanation if escalating to gemini-3.8-flash."
+      description: "Brief explanation if escalating to gemini-helium."
     },
     reply: {
       type: "string",
@@ -188,8 +188,11 @@ async function callGeminiProfessorChat(apiKey: string, systemPrompt: string, use
         }]
       }],
       generationConfig: {
-        maxOutputTokens: 600,
+        maxOutputTokens: 1024,
         temperature: 0.7,
+        thinkingConfig: {
+          thinkingLevel: GEMINI_THINKING_LEVEL,
+        },
       }
     })
   });
