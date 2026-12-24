@@ -6,4 +6,4 @@
 export const GEMINI_LIGHT_MODEL = 'gemini-3.5-flash-lite';
 export const GEMINI_MODEL = 'gemini-helium';
 export const GEMINI_THINKING_LEVEL = 'LOW' as const;
-export const OPENAI_MODEL = 'gpt-5.4-nano';
+export const OPENAI_MODEL = 'gpt-6-luna';

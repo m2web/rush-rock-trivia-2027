@@ -602,6 +602,8 @@ async function callOpenAI(
 ): Promise<TriviaQuestion[]> {
   const prompt = buildTriviaPrompt(count, difficulty, era);
 
+  const reasoningEffort = difficulty === 'easy' ? 'none' : 'low';
+
   const response = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     headers: {
@@ -610,11 +612,11 @@ async function callOpenAI(
     },
     body: JSON.stringify({
       model: OPENAI_MODEL,
+      reasoning_effort: reasoningEffort,
       messages: [
         { role: 'system', content: 'You are a helpful and expert Rush trivia generation assistant. Draw from the broader universe of Rush history while strictly honoring the verified fact sheet for accurate details. Provide diverse, creative, and factually flawless trivia.' },
         { role: 'user', content: prompt }
       ],
-      temperature: 0.9,
       response_format: {
         type: "json_schema",
         json_schema: {

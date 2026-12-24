@@ -1,0 +1,56 @@
+description: "Rush Trivia Evaluation: GPT-6 Luna (Low) vs. Gemini Helium (Low)"
+
+prompts:
+  - |
+    You are an expert on the progressive rock band Rush.
+    Answer the following question accurately, clearly, and concisely:
+
+    Question: {{question}}
+
+providers:
+  - id: "https://api.openai.com/v1/chat/completions"
+    label: "GPT-6 Luna (Low)"
+    config:
+      method: "POST"
+      headers:
+        Content-Type: "application/json"
+        Authorization: "Bearer {{env.OPENAI_API_KEY}}"
+      body:
+        model: "gpt-6-luna"
+        reasoning_effort: "low"
+        messages:
+          - role: "user"
+            content: "{{prompt}}"
+      transformResponse: |
+        (json) => ({
+          output: json?.choices?.[0]?.message?.content || '',
+          tokenUsage: {
+            prompt: json?.usage?.prompt_tokens || 0,
+            completion: json?.usage?.completion_tokens || 0,
+            total: json?.usage?.total_tokens || 0,
+            completionDetails: {
+              reasoning: json?.usage?.completion_tokens_details?.reasoning_tokens || 0,
+            },
+          },
+        })
+
+  - id: "google:gemini-helium"
+    label: "Gemini Helium (Low)"
+    config:
+      temperature: 0.2
+      generationConfig:
+        thinkingConfig:
+          thinkingLevel: "LOW"
+
+defaultTest:
+  assert:
+    - type: llm-rubric
+      value: |
+        The response accurately answers the question and conveys the key factual points found in the ground truth:
+        "{{ground_truth}}"
+
+tests: file://data/25.Rush_full_eval_formatted.jsonl
+
+outputPath:
+  - ./reports/rush_eval_gpt6_luna_vs_gemini_helium.html
+  - ./reports/rush_eval_gpt6_luna_vs_gemini_helium.json

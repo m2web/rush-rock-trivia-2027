@@ -5,22 +5,13 @@ and required updates for the Rush Rock Trivia and Tour Concierge service.
 
 ---
 
-## 1. Pending Model Retirements
+## 1. Completed & Pending Model Retirements
 
-### OpenAI `gpt-5.4-nano` Deprecation Notice
+### OpenAI `gpt-5.4-nano` -> `gpt-6-luna` Migration (Completed)
 
 - **Config Location**: `functions/constants.ts` (`OPENAI_MODEL`)
-- **Status**: Deprecated by OpenAI
-- **Official API Shutdown Date**: **April 1, 2027**
-- **Action Required Before April 2027**:
-  1. Review OpenAI's active model catalog for the recommended
-     lightweight/sub-agent successor (e.g., newer nano/mini generation).
-  2. Test candidate replacement models using promptfoo
-     (`promptfooconfig.yaml`). Ensure the model strictly supports
-     structured JSON outputs (`strict: true`).
-  3. Update `OPENAI_MODEL` in `functions/constants.ts`.
-  4. Verify latency and JSON output fidelity against `/api/trivia`
-     and `/api/chat`.
+- **Status**: Migrated to `gpt-6-luna` ahead of `gpt-5.4-nano`'s **April 1, 2027** API shutdown.
+- **Notes**: `reasoning_effort` is set to `'none'` for easy trivia and lyric grading, and `'low'` for medium/hard trivia to control latency and output token burn.
 
 ---
 
@@ -32,8 +23,9 @@ and required updates for the Rush Rock Trivia and Tour Concierge service.
 | Google | `gemini-helium` | Escalation Model (`GEMINI_MODEL`, `thinkingLevel: LOW`: The Professor tier, Subdivisions deep mix, escalated Chat, & moderation) | Active Gemini 4 efficiency tier (replaced `gemini-3.8-flash` Dec 2026) |
 | Google | `gemini-3.8-flash` | Former Escalation Model | Released Sep 2, 2026; retires **Sep 2, 2027 or later** |
 | Google | `gemini-3.7-flash` | Former Live Provider | Retired Oct 2026 (auto-redirected to 3.8 Flash) |
-| OpenAI | `gpt-5.4-nano` | Secondary / Fallback Provider | **Retires April 1, 2027** (Action required) |
-| OpenAI | `gpt-4.1-mini` | Legacy benchmark reference | Retires April 14, 2027 |
+| OpenAI | `gpt-6-luna` | Secondary / Fallback Provider (`OPENAI_MODEL`) | Active GPT-6 lightweight tier (replaced `gpt-5.4-nano` Dec 2026) |
+| OpenAI | `gpt-5.4-nano` | Former Secondary / Fallback Provider | Retires **April 1, 2027** (migrated to `gpt-6-luna`) |
+| OpenAI | `gpt-4.1-mini` | Legacy benchmark reference | Retires **January 14, 2027** |
 
 ---
 

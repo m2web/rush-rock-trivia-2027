@@ -140,6 +140,7 @@ async function callOpenAIValidation(
     },
     body: JSON.stringify({
       model: OPENAI_MODEL,
+      reasoning_effort: 'none',
       messages: [
         {
           role: 'system',
@@ -147,7 +148,6 @@ async function callOpenAIValidation(
         },
         { role: 'user', content: buildPrompt(req, wordMatchPercent) },
       ],
-      temperature: 0.2,
       response_format: {
         type: 'json_schema',
         json_schema: {
