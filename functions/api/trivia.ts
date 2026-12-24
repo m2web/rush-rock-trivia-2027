@@ -128,11 +128,15 @@ VERIFIED RUSH FACT SHEET — use this as a strict factual truth baseline.
 5. "Time Stand Still" is from HOLD YOUR FIRE (1987). Aimee Mann provided backing vocals. It is NOT from Presto, Roll the Bones, Counterparts, or Test for Echo.
 6. Vapor Trails (2002) has zero synthesizers — a deliberate return to raw, guitar-driven sound.
 
-=== 2026 TOUR ===
-7. The 2026 "Fifty Something" tour features Geddy Lee, Alex Lifeson, and Anika Nilles (drums).
-8. The tour kicks off June 7, 2026, at The Kia Forum in Los Angeles, CA.
+=== 2026–2027 TOUR & LAS VEGAS SPHERE RESIDENCY ===
+7. The 2026–2027 "Fifty Something" tour features Geddy Lee, Alex Lifeson, touring drummer Anika Nilles, and keyboardist Loren Gold.
+8. The North American leg kicks off June 7, 2026, at The Kia Forum in Los Angeles, CA.
 9. Anika Nilles was born May 29, 1983, in Aschaffenburg, Germany. She earned a degree from the Popakademie Baden-Württemberg and became head of the drums department there.
 10. Anika Nilles gained recognition through viral YouTube videos ("Wild Boy" 2013, "Alter Ego" 2014). She toured with Jeff Beck for 60+ shows in 2022. Released Pikalar (2017), For a Colorful Soul (2020), Opuntia EP (2022), and False Truth (2025) with her band Nevell.
+10a. 2027 South American leg (6 shows, Jan 15 – Feb 4, 2027): Opens Jan 15, 2027 in Buenos Aires, Argentina (Movistar Arena), followed by 5 Brazilian stadium dates in Curitiba (Arena da Baixada, Jan 22), São Paulo (Allianz Parque, Jan 24), Rio de Janeiro (Estádio Olímpico Nilton Santos / Engenhão, Jan 30), Belo Horizonte (Estádio Mineirão, Feb 1), and Brasília (Arena BRB Mané Garrincha, Feb 4).
+10b. 2027 European & UK leg (18 shows, Feb 19 – Apr 10, 2027): Opens Feb 19 in Paris (La Défense Arena), includes 5 German dates (Berlin, Munich, Cologne, Hamburg, Stuttgart — Anika Nilles's home country), 4 UK dates (Glasgow OVO Hydro Mar 8, Manchester Co-op Live Mar 12, and 2 nights at London's O2 Arena Mar 16 & 18), plus Amsterdam, Kraków, Milan, Basel, Copenhagen, Oslo, Stockholm, and closes Apr 10 in Helsinki (Veikkaus Arena).
+10c. 2027 Las Vegas Sphere Residency — "Elevate From the Norm": Originally 5 shows, expanded due to demand to 13 dates spanning May 21 – July 3, 2027 (May 21, 23, 26, 28, 30; June 15, 17, 19, 24, 26, 29; July 1, 3). Lineup features Geddy Lee, Alex Lifeson, Anika Nilles, and Loren Gold.
+10d. The Sphere residency features complete live performances of both the "2112" suite and the entire "Moving Pictures" album, alongside fan favorites and visual tributes to Neil Peart, with 18 visual/production companies worldwide creating custom multimedia visuals for the Sphere's wraparound screen.
 
 === PRE-PEART ERA & BAND FORMATION ===
 11. Rush's earliest names: The Projection (1968), then "Rush" was suggested by John Rutsey's brother Bill just before their first gig in early September 1968 (traditionally cited as September 18, with verified Friday show dates September 6 and 13) at The Coff-In in North York, Ontario.
@@ -291,7 +295,7 @@ const TIER_TOPIC_CATEGORIES: Record<DifficultyLevel, string[]> = {
     'Lyrical storylines and concepts (e.g., Apollo vs. Dionysus in Hemispheres, Clockwork Angels steampunk narrative, The Trees oak vs. maple conflict)',
     'Prominent signature instruments and sound design (e.g., Neil\'s 360-degree riser and Simmons electronic drums, Alex\'s double-neck guitar, Oberheim sweep on Tom Sawyer, Taurus pedals)',
     'Well-known guest appearances and cameos (e.g., Aimee Mann on Time Stand Still, Ben Mink\'s electric violin on Losing It, Mark Dailey speaking Subdivisions, Jason Sniderman on The Garden)',
-    'Touring milestones and live albums (e.g., All the World\'s a Stage, Exit... Stage Left, R40 farewell tour, 2026 Fifty Something tour with Anika Nilles)'
+    'Touring milestones and live albums (e.g., All the World\'s a Stage, Exit... Stage Left, R40 farewell tour, 2026–2027 Fifty Something tour with Anika Nilles and Loren Gold, 2027 South America/Europe/UK leg, and the 2027 Las Vegas Sphere "Elevate From the Norm" residency)'
   ],
   hard: [
     'Complex time signatures, polyrhythms, and harmonic theory (e.g., 7/8 in Subdivisions, 5/4 in YYZ, 11/4 in Jacob\'s Ladder, the F#7add11 Lifeson chord, suite movement subtitles)',
@@ -358,7 +362,7 @@ const DIFFICULTY_INSTRUCTIONS: Record<DifficultyLevel, string> = {
   - Well-known producers & transitions: Longtime producer Terry Brown, Peter Collins modernizing their sound, Rupert Hine, and Nick Raskulinecz ("Booujzhe").
   - Famous collaborations and cameos: Aimee Mann singing on "Time Stand Still", Ben Mink's electric violin on "Losing It", Mark Dailey speaking "Subdivisions", Jason Sniderman's piano on "The Garden".
   - Signature instruments & iconic gear: Neil's rotating 360-degree drum riser and Simmons electronic drums, Alex's double-neck guitar for "Xanadu", Geddy's famous Oberheim sweep on "Tom Sawyer" or Taurus bass pedals.
-  - Tour milestones: R40 final tour, live albums like Exit... Stage Left, the 2026 Fifty Something tour with Anika Nilles.
+  - Tour milestones: R40 final tour, live albums like Exit... Stage Left, the 2026–2027 Fifty Something tour with Anika Nilles and Loren Gold (including the 2027 South America, Europe & UK leg), and the 2027 Las Vegas Sphere "Elevate From the Norm" residency.
 - STRICT EXCLUSIONS: Save hyper-specific audio engineering minutiae (e.g., Sony PCM-1610 digital mastering machines, console channel strips, pickup models), obscure electronics serials, and complex fractional time signatures (e.g., 11/4 or 13/16) for "The Professor" tier.
 - ANSWER CHOICES: Plausible Rush songs, albums, or era-appropriate choices that reward album listening without feeling like a trick exam.`,
 
